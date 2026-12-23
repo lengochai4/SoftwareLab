@@ -5,7 +5,7 @@ app = Flask(__name__)
 app.secret_key = 'inse_demo_secret_key_2026'
 
 def get_db():
-    conn = sqlite3.connect('corpdrive.db')
+    conn = sqlite3.connect('SoftwareLab.db')
     conn.row_factory = sqlite3.Row
     return conn
 

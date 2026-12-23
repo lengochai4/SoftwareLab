@@ -2,7 +2,7 @@ import sqlite3
 import uuid
 import random
 
-conn = sqlite3.connect('corpdrive.db')
+conn = sqlite3.connect('SoftwareLab.db')
 c = conn.cursor()
 
 c.executescript('''
@@ -94,4 +94,4 @@ with open('system_info.txt', 'w', encoding='utf-8') as f:
 
 conn.commit()
 conn.close()
-print("Khởi tạo database corpdrive.db và system_info.txt thành công!")
+print("Khởi tạo database SoftwareLab.db và system_info.txt thành công!")
