@@ -70,19 +70,13 @@ Each task follows a natural progression: **manual single exploitation first → 
 #### Step 1 — Manual Exploitation in the Browser (Primary Method)
 1. Log in as `hai` / `hai123`.
 2. Navigate to **My Drive** (`/drive`).
-3. Click **View** or **Download** on one of your own documents (for example, `file_id=1`).
-   *(Tip: If the download happens automatically and you want to see the URL, press **F12 → Network**, click the download button again, right-click the `/drive/download?file_id=1` request, and select **Open in new tab**).*
-4. Copy the download URL from the browser. If the download starts automatically, copy the request URL from **F12 → Network** as described above.
-5. Paste the copied URL into the browser's URL field. It should look like this:
-   ```text
-   http://127.0.0.1:5000/drive/download?file_id=1
-   ```
-6. In the pasted URL, replace `file_id=1` with `file_id=3`:
+3. Press **F12** and select the **Network** tab. Click **Download** on one of your own documents. Find the `/drive/download?file_id=1` request, right-click it, and select **Copy → Copy URL**.
+4. Paste the copied URL into the browser's URL field. Change `file_id=1` to `file_id=3`, then press **Enter**.
+
    ```text
    http://127.0.0.1:5000/drive/download?file_id=3
    ```
-7. Press **Enter** to open the modified URL.
-8. Observe that the server returns another employee's document without checking ownership.
+5. Observe that the server returns another employee's document without checking ownership.
 
 #### Step 2 — Single Request via CLI (Alternative Method)
 You can also authenticate in your terminal to inspect the raw response and HTTP status code directly.
