@@ -70,9 +70,10 @@ Each task follows a natural progression: **manual single exploitation first → 
 #### Step 1 — Manual Exploitation in the Browser (Primary Method)
 1. Log in as `hai` / `hai123`.
 2. Navigate to **My Drive** (`/drive`).
-3. Click **Download** on one of your own documents.
-   *(Tip: If the download happens automatically and you want to see the URL, press **F12 → Network**, click the download button again, right-click the `/drive/download?file_id=1` request, and select **Open in new tab**).*
-4. In the browser's address bar, change `file_id=1` to **`file_id=3`** and press **Enter**:
+3. Open **My Drive**, then press **F12** and select the **Network** tab. Click **Download** on one of your own documents. Find the `/drive/download?file_id=1` request, right-click it, and select **Copy → Copy URL**.
+
+4. Paste the copied URL into the browser’s URL field. Change `file_id=1` to `file_id=3`, then press **Enter**.
+
    ```text
    http://127.0.0.1:5000/drive/download?file_id=3
    ```
