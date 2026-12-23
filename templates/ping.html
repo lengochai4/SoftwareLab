@@ -1,20 +1,30 @@
 {% extends "base.html" %}
 {% block content %}
-<h4>Network Diagnostics (Ping Tool)</h4>
+<section lang="en">
+<h1 class="h4 mb-2">IT Helpdesk — Internal Server Connectivity Check</h1>
+<p class="text-muted">Check whether an internal file server, VPN gateway, or DNS server responds before submitting an IT support request.</p>
 <div class="card p-4 mt-3" id="ping-container" data-mode="{{ session.get('mode', 'vulnerable') }}">
+    <label for="host" class="form-label fw-semibold">IP address or hostname</label>
     <div class="input-group mb-3">
-        <input type="text" id="host" class="form-control" value="127.0.0.1" placeholder="Nhập IP hoặc Hostname">
-        <button class="btn btn-dark" onclick="runPing()">Ping Server</button>
+        <input type="text" id="host" class="form-control" value="127.0.0.1" placeholder="Enter an IP address or hostname">
+        <button type="button" class="btn btn-dark" onclick="runPing()">Check connectivity</button>
     </div>
-    <pre id="output" class="bg-dark text-success p-3 rounded">Kết quả sẽ hiển thị tại đây...</pre>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="small text-muted">Quick select</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('host').value = '127.0.0.1'">127.0.0.1</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('host').value = 'localhost'">localhost</button>
+    </div>
+    <h2 class="h6">Check results</h2>
+    <pre id="output" class="bg-dark text-success p-3 rounded mb-0" aria-live="polite">Results will appear here...</pre>
 </div>
+</section>
 <script>
 function runPing() {
     const host = document.getElementById('host').value;
     const mode = document.getElementById('ping-container').dataset.mode;
 
     if (mode === 'secure' && !/^[a-zA-Z0-9.-]+$/.test(host)) {
-        alert('Frontend Validation: Chỉ cho phép nhập chữ, số và dấu chấm!');
+        alert('Enter only letters, numbers, dots, or hyphens.');
         return;
     }
 

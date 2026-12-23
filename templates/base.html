@@ -2,32 +2,50 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CorpDrive Portal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
-    <a class="navbar-brand fw-bold" href="/drive">CorpDrive Portal</a>
-    {% if session.user_id %}
-    <div class="navbar-nav me-auto">
-        <a class="nav-link" href="/drive">My Drive</a>
-        <a class="nav-link" href="/profile">Hồ sơ cá nhân</a>
-        <a class="nav-link" href="/network-check">Network Diagnostics</a>
-        <a class="nav-link" href="/logs">Security Audit Log</a>
+<nav class="navbar navbar-dark bg-dark px-3 px-xl-4 py-3" lang="en" aria-label="Main navigation">
+    <div class="container-fluid px-0 d-flex flex-wrap align-items-center gap-3">
+        <a class="navbar-brand fw-bold me-0" href="/drive">CorpDrive Portal</a>
+        {% if session.user_id %}
+        <div class="d-flex flex-wrap align-items-center gap-3 gap-xl-4">
+            <div role="group" aria-label="Employee Workspace">
+                <div class="small text-white-50">Employee Workspace</div>
+                <div class="nav">
+                    <a class="nav-link px-2 py-1 {{ 'active text-white' if request.path == '/profile' else '' }}" href="/profile" {% if request.path == '/profile' %}aria-current="page"{% endif %}>My Profile</a>
+                    <a class="nav-link px-2 py-1 {{ 'active text-white' if request.path == '/drive' else '' }}" href="/drive" {% if request.path == '/drive' %}aria-current="page"{% endif %}>Document Library</a>
+                </div>
+            </div>
+            <div role="group" aria-label="IT Helpdesk">
+                <div class="small text-white-50">IT Helpdesk</div>
+                <div class="nav">
+                    <a class="nav-link px-2 py-1 {{ 'active text-white' if request.path == '/network-check' else '' }}" href="/network-check" {% if request.path == '/network-check' %}aria-current="page"{% endif %}>Network Diagnostics</a>
+                </div>
+            </div>
+            <div role="group" aria-label="Admin &amp; Security">
+                <div class="small text-white-50">Admin &amp; Security</div>
+                <div class="nav">
+                    <a class="nav-link px-2 py-1 {{ 'active text-white' if request.path == '/logs' else '' }}" href="/logs" {% if request.path == '/logs' %}aria-current="page"{% endif %}>Activity Log</a>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3 ms-lg-auto">
+            <form action="/toggle-mode" method="POST" class="m-0">
+                {% if session.mode == 'vulnerable' %}
+                    <button class="btn btn-danger btn-sm fw-bold">⚠️ VULNERABLE MODE (Switch to Secure)</button>
+                {% else %}
+                    <button class="btn btn-success btn-sm fw-bold">🛡️ SECURE MODE (Switch to Vulnerable)</button>
+                {% endif %}
+            </form>
+            <span class="text-white small">Hello, <b>{{ session.full_name }}</b> (ID: {{ session.user_id }})</span>
+            <a href="/logout" class="btn btn-outline-light btn-sm">Log out</a>
+        </div>
+        {% endif %}
     </div>
-    <div class="d-flex align-items-center gap-3">
-        <form action="/toggle-mode" method="POST" class="m-0">
-            {% if session.mode == 'vulnerable' %}
-                <button class="btn btn-danger btn-sm fw-bold">⚠️ VULNERABLE MODE (Click để bật Secure)</button>
-            {% else %}
-                <button class="btn btn-success btn-sm fw-bold">🛡️ SECURE MODE (Click để về Vulnerable)</button>
-            {% endif %}
-        </form>
-        <span class="text-white small">Xin chào, <b>{{ session.full_name }}</b> (ID: {{ session.user_id }})</span>
-        <a href="/logout" class="btn btn-outline-light btn-sm">Thoát</a>
-    </div>
-    {% endif %}
 </nav>
-<div class="container py-4">{% block content %}{% endblock %}</div>
+<main class="container py-4">{% block content %}{% endblock %}</main>
 </body>
 </html>
