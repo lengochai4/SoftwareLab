@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
 <section lang="en">
-<h1 class="h4 mb-2">IT Helpdesk — Internal Server Connectivity Check</h1>
+<h1 class="h4 mb-2">IT Helpdesk — Network Connectivity Check</h1>
 <p class="text-muted">Check whether an internal file server, VPN gateway, or DNS server responds before submitting an IT support request.</p>
 <div class="card p-4 mt-3" id="ping-container" data-mode="{{ session.get('mode', 'vulnerable') }}">
     <label for="host" class="form-label fw-semibold">IP address or hostname</label>
     <div class="input-group mb-3">
         <input type="text" id="host" class="form-control" value="127.0.0.1" placeholder="Enter an IP address or hostname">
-        <button type="button" class="btn btn-dark" onclick="runPing()">Check connectivity</button>
+        <button type="button" class="btn btn-dark" onclick="runPing()">Check Connectivity</button>
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <span class="small text-muted">Quick select</span>

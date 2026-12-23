@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
-<h4>Hồ sơ nhân viên (API JSON IDOR Demo)</h4>
+<h4 lang="en">Personal Profile</h4>
 
 <!-- Truyền user_id an toàn qua thuộc tính data-user-id -->
-<div id="profile-box" class="card p-4 mt-3" data-user-id="{{ session.get('user_id', 0) }}">
-    Đang tải dữ liệu từ <code>POST /api/profile</code>...
+<div id="profile-box" lang="en" class="card p-4 mt-3" data-user-id="{{ session.get('user_id', 0) }}">
+    Loading data from <code>POST /api/profile</code>...
 </div>
 
 <script>
@@ -22,15 +22,15 @@ fetch('/api/profile', {
         box.innerHTML = `<div class="alert alert-danger">${d.error}</div>`;
     } else {
         box.innerHTML = `
-            <p><b>ID:</b> ${d.id} | <b>Họ tên:</b> ${d.full_name} (${d.position})</p>
-            <p><b>Email:</b> ${d.email} | <b>SĐT:</b> ${d.phone}</p>
-            <p><b>Số CCCD:</b> <span class="text-danger fw-bold">${d.citizen_id}</span></p>
-            <p><b>Mức lương:</b> <span class="text-danger fw-bold">${d.salary}</span></p>
-            <p><b>Ghi chú mật:</b> <span class="bg-warning px-2">${d.bio}</span></p>`;
+            <p><b>ID:</b> ${d.id} | <b>Full name:</b> ${d.full_name} (${d.position})</p>
+            <p><b>Email:</b> ${d.email} | <b>Phone:</b> ${d.phone}</p>
+            <p><b>Citizen ID:</b> <span class="text-danger fw-bold">${d.citizen_id}</span></p>
+            <p><b>Salary:</b> <span class="text-danger fw-bold">${d.salary}</span></p>
+            <p><b>Confidential notes:</b> <span class="bg-warning px-2">${d.bio}</span></p>`;
     }
 })
 .catch(err => {
-    box.innerHTML = `<div class="alert alert-danger">Lỗi kết nối API: ${err}</div>`;
+    box.innerHTML = `<div class="alert alert-danger">API connection error: ${err}</div>`;
 });
 </script>
 {% endblock %}

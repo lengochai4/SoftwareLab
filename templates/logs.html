@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<h4>Security Audit Log (Giám sát thời gian thực)</h4>
-<table class="table table-sm table-bordered bg-white mt-3">
-    <thead><tr><th>Thời gian</th><th>User</th><th>Hành động</th><th>Mục tiêu</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead>
+<h4 lang="en">Security Audit Log</h4>
+<table lang="en" class="table table-sm table-bordered bg-white mt-3">
+    <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Target</th><th>Status</th><th>Details</th></tr></thead>
     <tbody>
     {% for l in logs %}
         <tr class="{{ 'table-danger' if l.status == 'BLOCKED' else '' }}">
